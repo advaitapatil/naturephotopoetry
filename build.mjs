@@ -108,8 +108,37 @@ function home(poems) {
   return `<a class="lead" style="${tint(p)}" href="${href(p.url)}">${img(p, '100vw', true)}<span class="cap"><time datetime="${p.date}">${niceDate(p.date)}</time><strong>${esc(p.title)}</strong><i>${p.stanzas[0].slice(0, 4).map(l => `<span>${line(l)}</span>`).join('')}</i></span></a>
 <h1 class="hide">${esc(site.title)}</h1>${grid(rest)}`;
 }
+const span = (l, cls = '') => `<span${cls ? ` class="${cls}"` : ''}>${line(l)}</span>`;
+const heading = p => `<h1>${esc(p.title)}</h1><p class="when"><time datetime="${p.date}">${niceDate(p.date)}</time></p>`;
+const tagLine = p => p.tags.length ? `<p class="tags">Tagged ${p.tags.map(t => `<a href="${href(`/tag/${slugify(t)}/`)}">${esc(t)}</a>`).join(', ')}</p>` : '';
+
+const HERO = '(min-aspect-ratio:11/10) and (min-width:640px) 60vw, 100vw';
+
+// Poems with a page of their own. Chosen with "layout:" in the poem's header.
+const layouts = {
+  // Pseudorandom Dimensions: the flower is cut into as many pieces as the poem has counted to.
+  count(p, attrs) {
+    const cuts = [2, 3, 4, 12, 24], words = ['two', 'three', 'four', 'twelve', 'twenty-four'];
+    const stanza = s => `<div class="verse"><p>${span(s[0].replace(/\*/g, ''), 'num')}\n${s.slice(1).map(l => span(l)).join('\n')}</p></div>`;
+    return `<article class="count"><div class="poem" ${attrs}><figure class="hero">${img(p, HERO, true)}</figure>
+<div class="page">${heading(p)}${stanza(p.stanzas[0])}</div></div>
+${p.stanzas.slice(1).map((s, i) => `<section class="n${cuts[i]}"><img src="${single ? '' : '/'}img/daisy-${cuts[i]}.webp" alt="The daisy cut into ${words[i]} pieces" width="1000" height="1000"${i ? ' loading="lazy"' : ''}>${stanza(s)}</section>`).join('\n')}
+${tagLine(p)}</article>`;
+  },
+  // Tenacity: the poem stands in the dark where the eagle is looking.
+  gaze(p, attrs) {
+    const last = p.stanzas.length - 1;
+    return `<article class="poem gaze" ${attrs}><div class="stage"><div class="head">${heading(p)}</div><figure>${img(p, '(min-width:900px) 76vw, 100vw', true)}</figure></div>
+<div class="verse">${p.stanzas.map((s, i) => `<p${i === last ? ' class="end"' : ''}>${s.map((l, j) => span(l, i < last && !j ? 'open' : '')).join('\n')}</p>`).join('\n')}</div>${tagLine(p)}</article>`;
+  },
+};
+
+
 function poem(p, newer, older) {
-  return `<article class="poem"${newer ? ` data-prev="${href(newer.url)}"` : ''}${older ? ` data-next="${href(older.url)}"` : ''} style="--ar:${(p.w / p.h).toFixed(4)}"><figure class="hero">${img(p, '(min-aspect-ratio:11/10) and (min-width:640px) 60vw, 100vw', true)}</figure>
+  const attrs = `${newer ? `data-prev="${href(newer.url)}" ` : ''}${older ? `data-next="${href(older.url)}" ` : ''}style="--ar:${(p.w / p.h).toFixed(4)}"`;
+  if (p.layout && !layouts[p.layout]) throw new Error(`content/${p.slug}.md: no layout called "${p.layout}"`);
+  if (p.layout) return layouts[p.layout](p, attrs);
+  return `<article class="poem" ${attrs}><figure class="hero">${img(p, HERO, true)}</figure>
 <div class="page"><h1>${esc(p.title)}</h1><p class="when"><time datetime="${p.date}">${niceDate(p.date)}</time>${p.place ? `<span>${esc(p.place)}</span>` : ''}</p>
 ${verse(p)}
 ${p.tags.length ? `<p class="tags">Tagged ${p.tags.map(t => `<a href="${href(`/tag/${slugify(t)}/`)}">${esc(t)}</a>`).join(', ')}</p>` : ''}</div></article>`;
@@ -175,6 +204,7 @@ await write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns=
 await write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${site.url}/sitemap.xml\n`);
 await write('icon.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path fill="#1c3a44" d="M0 0h32v32H0z"/><circle cx="21" cy="10" r="4" fill="#f3c45f"/><path fill="#dfe9ea" d="m0 26 11-14 8 10 4-4 9 8v6H0z"/></svg>`);
 for (const f of ['style.css', 'site.js']) await write(f, await fs.readFile(at('src', f), 'utf8'));
+for (const f of await fs.readdir(at('layouts'))) await fs.copyFile(at('layouts', f), path.join(OUT, 'img', f));
 await fs.cp(at('fonts'), path.join(OUT, 'fonts'), { recursive: true });
 console.log(`Built ${poems.length} poems into dist/`);
 if (site.url.includes('example.com')) console.log('Reminder: set your real address in site.config.mjs before publishing.');

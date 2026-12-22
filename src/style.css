@@ -45,7 +45,7 @@ body:not(.home) .tagline{display:none}
    --ar is the photo's own width / height. */
 .hero{margin:0 auto;width:min(100%,max(300px,calc((100svh - 215px)*var(--ar))))}
 .page{width:fit-content;max-width:min(100%,46rem);margin:0 auto;padding:30px var(--gutter) 90px}
-.page h1{margin:0;font:400 clamp(32px,4.8vw,58px)/1.08 Oswald,"Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:.02em;text-wrap:balance}
+:is(.page,.head) h1{margin:0;font:400 clamp(32px,4.8vw,58px)/1.08 Oswald,"Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:.02em;text-wrap:balance}
 .when{display:flex;flex-wrap:wrap;gap:2px 22px;margin:14px 0 52px;color:var(--soft)}
 .verse{font:400 clamp(20px,1.7vw,23px)/1.6 Alegreya,Georgia,serif;font-variant-numeric:oldstyle-nums}
 .verse p{margin:0 0 1.5em}
@@ -104,6 +104,50 @@ dialog button{height:48px;padding:0 14px;border:0;background:none;color:inherit;
 }
 @media(max-width:760px){
   .lake div{bottom:6%}
+}
+/* Pseudorandom Dimensions (layout: count). --u scales the whole sequence with the window. */
+.count{overflow-x:clip;padding-bottom:80px;--u:min(1vw,5.2px)}
+.count .poem .page{padding-bottom:20px}
+.count .num{font-style:italic;line-height:1.2;margin-bottom:.12em;padding:0;text-indent:0}
+.count .poem .num{font-size:2em}
+.count .verse p{margin:0}
+.count section{padding:52px var(--gutter) 0}
+.count section .num{font-size:calc(var(--n)*1em)}
+.count section .verse{margin-top:16px}
+.count .n2{--n:2;--d:46}.count .n3{--n:2.3;--d:59}.count .n4{--n:2.6;--d:74}.count .n12{--n:3;--d:89}.count .n24{--n:3;--d:144}
+.count section img{width:calc(var(--u)*var(--d))}
+.count .n24 img{max-width:none;margin-left:calc(50vw - var(--gutter) - var(--u)*72)}
+.count .tags{margin:70px var(--gutter) 0}
+@media(min-width:900px){
+  .count{--u:min(1vw,17px)}
+  .count section{display:flex;align-items:center;gap:calc(var(--u)*4.8);width:calc(var(--u)*100);margin:0 auto;padding:calc(var(--u)*5) 0 0}
+  .count section img{flex:none}
+  .count section .verse{margin:0;font-size:max(14.5px,calc(var(--u)*1.6))}
+  .count section span{white-space:nowrap}
+  .count .n2{--n:2.35;--d:23;padding:calc(var(--u)*8) 0 0 calc(var(--u)*11.8)}
+  .count .n3{--n:2.8;--d:30;flex-direction:row-reverse;padding-right:calc(var(--u)*9)}
+  .count .n4{--n:3.3;--d:39;padding-left:calc(var(--u)*4.8)}
+  .count .n12{--n:4;--d:55;flex-direction:row-reverse;padding-right:0}
+  .count .n24{--n:2.17;--d:86;position:relative;justify-content:center}
+  .count .n24 img{margin:0}
+  .count .n24 .verse{position:absolute}
+}
+
+/* Tenacity (layout: gaze) */
+.gaze .head{padding:14px var(--gutter) 0}
+.gaze .when{margin:6px 0 0}
+.gaze figure{margin:0;--fade:linear-gradient(to top,transparent,#000 14%,#000 82%,transparent);-webkit-mask-image:var(--fade);mask-image:var(--fade)}
+.gaze .verse{padding:30px 16px 70px 31vw;font-size:21px;line-height:1.5}
+.gaze .verse p{margin:0 0 30px}
+.gaze .open{font-size:1.6em;line-height:1.25}
+.gaze .verse .end{margin:84px 0 0;font-size:1.38em;line-height:1.3}
+@media(min-width:900px) and (min-aspect-ratio:11/10){
+  .poem.gaze{--w:min(76.5vw,calc((100svh - 82px)*var(--ar)));grid-template-columns:calc(var(--w)*.945) minmax(0,1fr)}
+  .gaze .stage{position:sticky;top:0;width:var(--w)}
+  .gaze .head{position:absolute;z-index:1;top:0;left:0;padding-top:clamp(10px,3svh,38px)}
+  .gaze figure{-webkit-mask-image:var(--fade),linear-gradient(to right,#000 88%,transparent);mask-image:var(--fade),linear-gradient(to right,#000 88%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
+  .poem.gaze .verse{position:relative;padding:clamp(10px,3svh,38px) var(--gutter) 24svh 0;font-size:clamp(18px,1.6vw,25px)}
+  .gaze .verse .end{margin-top:110px;font-size:1.65em}
 }
 @media(hover:none){.grid i{max-height:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}

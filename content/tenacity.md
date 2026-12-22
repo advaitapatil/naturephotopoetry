@@ -2,6 +2,7 @@
 title: Tenacity
 date: 2020-02-15
 photo: tenacity.jpg
+layout: gaze
 alt: A bald eagle in profile against black
 ---
 The glaring
