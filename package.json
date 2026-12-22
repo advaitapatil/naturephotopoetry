@@ -1,0 +1,16 @@
+{
+  "name": "naturephotopoetry",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "preview": "SITE_URL=http://localhost:3000 node build.mjs && npx serve dist"
+  },
+  "dependencies": {
+    "sharp": "^0.35.6"
+  }
+}

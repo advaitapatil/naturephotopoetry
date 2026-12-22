@@ -1,0 +1,109 @@
+@font-face{font-family:Oswald;src:url(/fonts/oswald-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Karla;src:url(/fonts/karla-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Karla;font-weight:700;src:url(/fonts/karla-latin-700-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Alegreya;src:url(/fonts/alegreya-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Alegreya;font-style:italic;src:url(/fonts/alegreya-latin-400-italic.woff2) format("woff2");font-display:swap}
+
+/* --ground, --ink and --soft are set per poem, from its photograph */
+:root{color-scheme:light;--ground:#fff;--ink:#14181a;--soft:#525b5f;--gutter:clamp(18px,3vw,40px)}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font:17px/1.55 Karla,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+img{display:block;width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.hide{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px var(--gutter)}
+.name{font:400 26px/1.1 Oswald,"Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:.04em;text-decoration:none}
+.top nav{display:flex;align-items:center;gap:8px}
+.top nav a{padding:10px;text-decoration:none}
+.top nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.top button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:none;color:inherit;cursor:pointer}
+.tagline{margin:0;padding:0 var(--gutter) 20px;max-width:60em;color:var(--soft)}
+
+/* photographs that link to poems: the photo dissolves into its own colour */
+.lead,.grid a,.steps a{position:relative;display:block;overflow:hidden;background:var(--ground);color:var(--ink);text-decoration:none}
+.cap{position:absolute;inset:auto 0 0;display:grid;gap:4px;padding:90px var(--gutter) 22px;background:linear-gradient(to top,var(--ground) 0,color-mix(in oklab,var(--ground) 88%,transparent) 42%,transparent)}
+.cap strong{font:400 23px/1.15 Oswald,"Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:.03em;text-wrap:balance}
+.cap time,.cap small{font-size:14px}
+.cap i{font:italic 400 17px/1.35 Alegreya,Georgia,serif}
+.lead img{height:min(82svh,75vw);object-fit:cover}
+.lead .cap{padding-top:160px;padding-bottom:34px}
+.lead strong{font-size:clamp(32px,4.6vw,58px);line-height:1.05}
+.lead i{margin-top:8px;font-size:clamp(17px,1.5vw,20px)}
+.lead i span{display:block}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;padding:0;list-style:none}
+.grid img{aspect-ratio:4/3;object-fit:cover}
+.grid .cap{padding-inline:24px}
+.grid i{display:block;max-height:0;overflow:hidden;transition:max-height .35s ease}
+.grid a:is(:hover,:focus-visible) i{max-height:4.2em}
+:is(.grid,.steps) a:focus-visible,.lead:focus-visible{outline-offset:-6px}
+
+/* a poem */
+.hero{position:relative;margin:0}
+.hero img{height:min(86svh,75vw);object-fit:cover}
+.hero::after{content:"";position:absolute;inset:auto 0 -1px;height:9%;background:linear-gradient(to top,var(--ground),transparent)}
+.page{position:relative;width:fit-content;max-width:min(100%,46rem);margin:0 auto;padding:36px var(--gutter) 110px}
+.page h1{margin:0;font:400 clamp(32px,4.8vw,58px)/1.08 Oswald,"Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:.02em;text-wrap:balance}
+.when{display:flex;flex-wrap:wrap;gap:2px 22px;margin:14px 0 52px;color:var(--soft)}
+.verse{font:400 clamp(20px,1.7vw,23px)/1.6 Alegreya,Georgia,serif;font-variant-numeric:oldstyle-nums}
+.verse p{margin:0 0 1.5em}
+.verse span{display:block;padding-left:1.6em;text-indent:-1.6em}
+.verse .in{padding-left:3.6em}
+.loose p{margin-bottom:.75em}
+.prose{max-width:34em}
+/* About: the words float on the water, in a little extra fog */
+.lake{position:relative}
+.lake img{height:min(86svh,75vw);object-fit:cover;object-position:50% 100%}
+.lake div{position:absolute;left:31%;width:min(50%,35rem);bottom:11%}
+.lake div::before{content:"";position:absolute;inset:-45px -70px;background:radial-gradient(closest-side,color-mix(in oklab,var(--ground) 62%,transparent),transparent);z-index:0}
+.lake h1,.lake p{position:relative;margin:0}
+.lake h1{font:400 clamp(28px,3.6vw,46px)/1.1 Oswald,"Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:.02em}
+.lake p{margin-top:12px;font:400 clamp(17px,1.65vw,22px)/1.5 Alegreya,Georgia,serif}
+.tags{margin:56px 0 0;color:var(--soft)}
+.tags a{text-underline-offset:3px}
+.lost{margin-top:14vh}
+.steps{display:flex}
+.steps a{flex:1}
+.steps img{height:clamp(240px,34vw,460px);object-fit:cover}
+.steps a:last-child:not(:first-child){text-align:right}
+.tagged{padding:40px var(--gutter) 30px}
+.tagged h1{margin:0;font:400 clamp(32px,4.6vw,54px)/1.05 Oswald,"Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:.02em}
+
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding:26px var(--gutter);font-size:16px;color:var(--soft)}
+.foot p{margin:0}
+
+dialog{width:min(640px,calc(100vw - 32px));max-height:80svh;margin:9svh auto auto;padding:20px;border:0;background:var(--ground);color:var(--ink);box-shadow:0 20px 80px #0006}
+dialog::backdrop{background:#000a}
+dialog form{display:flex;gap:10px}
+dialog input{flex:1;height:48px;padding:0 14px;border:1px solid var(--soft);border-radius:0;background:transparent;color:inherit;font:inherit}
+dialog input::placeholder{color:var(--soft);opacity:1}
+dialog button{height:48px;padding:0 14px;border:0;background:none;color:inherit;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+#hits{margin:12px 0 0;padding:0;list-style:none}
+#hits a{display:block;padding:10px 0;text-decoration:none}
+#hits a:hover b{text-decoration:underline;text-underline-offset:4px}
+#hits b{font:400 21px/1.3 Oswald,"Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:.03em}
+#hits i{display:block;font:italic 19px/1.4 Alegreya,Georgia,serif;color:var(--soft)}
+
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .name{font-size:22px}
+  .cap{padding-top:70px}
+  .grid .cap{padding-inline:var(--gutter)}
+  .lead img{height:78svh}
+  .hero img{height:auto}
+  .page{width:auto;padding-top:26px;padding-bottom:80px}
+  .when{margin-bottom:36px}
+  .cap strong{font-size:21px}
+  .steps .cap{padding-inline:16px}
+  .steps strong{font-size:17px}
+}
+@media(max-width:760px){
+  .lake img{height:max(560px,84svh)}
+  .lake div{left:max(var(--gutter),calc(50vw - .25*max(560px,84svh)));right:var(--gutter);width:auto;bottom:6%}
+}
+@media(hover:none){.grid i{max-height:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{.top nav,.steps,.foot,.hero::after{display:none}.page{margin-top:24px}}
