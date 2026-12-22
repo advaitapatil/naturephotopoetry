@@ -27,7 +27,7 @@
   addEventListener('keydown', e => {
     if (box.open || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
     const key = { ArrowLeft: 'prev', ArrowRight: 'next' }[e.key];
-    const to = key && document.querySelector('.poem')?.dataset[key];
+    const to = key && document.querySelector('[data-prev],[data-next]')?.dataset[key];
     if (to) location.href = to;
   });
 }

@@ -147,6 +147,30 @@ dialog button{height:48px;padding:0 14px;border:0;background:none;color:inherit;
   .poem.gaze .verse{position:relative;padding:clamp(10px,3svh,38px) var(--gutter) 24svh 0;font-size:clamp(18px,1.6vw,25px)}
   .gaze .verse .end{margin-top:110px;font-size:1.65em}
 }
+/* Of Dreams and Reality (layout: descent). The sky and sea colours are read from the photo's top and bottom edges. */
+body:has(.descent) .top{position:relative;z-index:2;color:#180406}
+.descent{--left:var(--gutter);margin-top:-76px;color:#ffe6c4;background:#0c0608}
+.descent .verse{font-size:21px;line-height:1.5}
+.descent .verse p{margin:0}
+.descent .sky{padding:88px var(--gutter) 74px var(--left);color:#180406;background:linear-gradient(to right,#b84e19,#c6561c,#d86122,#e46b26,#ed7328,#f3782b,#f67b2c,#f77c2d,#f77c2d,#f57b2d,#f37a2c,#f0772c,#ea722b,#e06a27,#d86424)}
+.descent .sky .when{margin:8px 0 28px;color:inherit}
+.descent figure{position:relative;z-index:1;margin:-40px 0 0}
+.descent img{-webkit-mask-image:linear-gradient(to bottom,transparent,#000 5%,#000 90%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 5%,#000 90%,transparent)}
+.descent figure .verse{position:absolute;top:61%;left:var(--left)}
+.descent .water{margin-top:-9%;padding:calc(9% + 34px) var(--gutter) 130px var(--left);background:linear-gradient(to bottom,transparent,#0c0608 75%),linear-gradient(to right,#1c1515,#261a1c,#2f2022,#342425,#372526,#3b2628,#3a2628,#392628,#372728,#352527,#2f2223)}
+.descent .water p+p{margin-top:64px}
+@media(min-width:700px){
+  /* every line hangs from the left edge of the sun */
+  .descent{--left:45.7%}
+  .descent .verse{font-size:clamp(18px,1.94vw,32px)}
+  .descent .sky{padding-top:118px;padding-bottom:calc(5% + 60px)}
+  .descent .sky .when{margin:12px 0 clamp(36px,5.4vw,90px)}
+  .descent figure{margin-top:-5%}
+  .descent figure .verse{top:67.5%}
+  .descent .water{padding-top:calc(9% + 60px);padding-bottom:max(200px,26svh)}
+  .descent .water p+p{margin-top:clamp(80px,8vw,140px)}
+}
+
 @media(hover:none){.grid i{max-height:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{.top nav{display:none}}

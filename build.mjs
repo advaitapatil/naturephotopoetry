@@ -121,6 +121,14 @@ const layouts = {
 <div class="page">${heading(p)}${stanza(p.stanzas[0])}</div></div>
 ${p.stanzas.slice(1).map((s, i) => `<section class="n${cuts[i]}"><img src="${single ? '' : '/'}img/daisy-${cuts[i]}.webp" alt="The daisy cut into ${words[i]} pieces" width="1000" height="1000"${i ? ' loading="lazy"' : ''}>${stanza(s)}</section>`).join('\n')}</article>`;
   },
+  // Of Dreams and Reality: the sky runs up from the photo and the water runs down, so the page sets with the sun.
+  descent(p, attrs) {
+    const stanza = s => `<p>${s.map(l => span(l)).join('\n')}</p>`;
+    const [first, second, ...rest] = p.stanzas;
+    return `<article class="descent" ${attrs}><div class="sky"><div class="head">${heading(p)}</div><div class="verse">${stanza(first)}</div></div>
+<figure>${img(p, '100vw', true)}<div class="verse">${stanza(second)}</div></figure>
+<div class="water"><div class="verse">${rest.map(stanza).join('\n')}</div></div></article>`;
+  },
   // Tenacity: the poem stands in the dark where the eagle is looking.
   gaze(p, attrs) {
     const last = p.stanzas.length - 1;

@@ -33,7 +33,7 @@ Commit and push. Page colours, image sizes and search are all generated.
 
 ## Poems with their own page design
 
-Two poems have a special layout, set by a `layout:` line in the poem's header: `count` (Pseudorandom Dimensions) and `gaze` (Tenacity). They are defined in `build.mjs` and at the end of `src/style.css`, with pictures in `layouts/`. Delete the `layout:` line to return a poem to the normal page.
+Three poems have a special layout, set by a `layout:` line in the poem's header: `count` (Pseudorandom Dimensions), `gaze` (Tenacity) and `descent` (Of Dreams and Reality). They are defined in `build.mjs` and at the end of `src/style.css`, with pictures in `layouts/`. Delete the `layout:` line to return a poem to the normal page.
 
 ## Where things are
 

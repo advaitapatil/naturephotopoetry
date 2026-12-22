@@ -2,8 +2,8 @@
 title: Of Dreams and Reality
 date: 2015-08-11
 photo: of-dreams-and-reality.jpg
+layout: descent
 alt: The sun half sunk below the ocean horizon
-place: Sunset at La Jolla Shores, San Diego
 ---
 Dreams, aspirations –
 A burning sphere of flames
