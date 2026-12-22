@@ -20,13 +20,14 @@ a{color:inherit}
 .top nav a{padding:10px;text-decoration:none}
 .top nav a:hover{text-decoration:underline;text-underline-offset:4px}
 .top button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:none;color:inherit;cursor:pointer}
-.tagline{margin:0;padding:0 var(--gutter) 20px;max-width:60em;color:var(--soft)}
+.tagline{flex:1;margin:3px 0 0 8px;font-size:15px;line-height:1.35;color:var(--soft)}
+body:not(.home) .tagline{display:none}
 
 /* photographs that link to poems: the photo dissolves into its own colour */
-.lead,.grid a,.steps a{position:relative;display:block;overflow:hidden;background:var(--ground);color:var(--ink);text-decoration:none}
+.lead,.grid a{position:relative;display:block;overflow:hidden;background:var(--ground);color:var(--ink);text-decoration:none}
 .cap{position:absolute;inset:auto 0 0;display:grid;gap:4px;padding:90px var(--gutter) 22px;background:linear-gradient(to top,var(--ground) 0,color-mix(in oklab,var(--ground) 88%,transparent) 42%,transparent)}
 .cap strong{font:400 23px/1.15 Oswald,"Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:.03em;text-wrap:balance}
-.cap time,.cap small{font-size:14px}
+.cap time{font-size:14px}
 .cap i{font:italic 400 17px/1.35 Alegreya,Georgia,serif}
 .lead img{height:min(82svh,75vw);object-fit:cover}
 .lead .cap{padding-top:160px;padding-bottom:34px}
@@ -38,7 +39,7 @@ a{color:inherit}
 .grid .cap{padding-inline:24px}
 .grid i{display:block;max-height:0;overflow:hidden;transition:max-height .35s ease}
 .grid a:is(:hover,:focus-visible) i{max-height:4.2em}
-:is(.grid,.steps) a:focus-visible,.lead:focus-visible{outline-offset:-6px}
+.grid a:focus-visible,.lead:focus-visible{outline-offset:-6px}
 
 /* a poem: the whole photograph, never cropped, with the title always in view.
    --ar is the photo's own width / height. */
@@ -53,26 +54,19 @@ a{color:inherit}
 .loose p{margin-bottom:.75em}
 .prose{max-width:34em}
 /* About: the words float on the water, in a little extra fog */
-.lake{position:relative}
-.lake img{height:min(86svh,75vw);object-fit:cover;object-position:50% 100%}
-.lake div{position:absolute;left:31%;width:min(50%,35rem);bottom:11%}
+.lake{position:relative;overflow:hidden;--h:max(460px,calc(100svh - 74px))}
+.lake img{height:var(--h);object-fit:cover;object-position:50% 100%}
+.lake div{position:absolute;left:max(var(--gutter),min(31vw,calc(50vw - .25*var(--h))));right:var(--gutter);max-width:35rem;bottom:10%}
 .lake div::before{content:"";position:absolute;inset:-45px -70px;background:radial-gradient(closest-side,color-mix(in oklab,var(--ground) 62%,transparent),transparent);z-index:0}
 .lake h1,.lake p{position:relative;margin:0}
 .lake h1{font:400 clamp(28px,3.6vw,46px)/1.1 Oswald,"Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:.02em}
-.lake p{margin-top:12px;font:400 clamp(17px,1.65vw,22px)/1.5 Alegreya,Georgia,serif}
+.lake p{margin-top:12px;text-wrap:pretty;font:400 clamp(17px,1.65vw,22px)/1.5 Alegreya,Georgia,serif}
 .tags{margin:56px 0 0;color:var(--soft)}
 .tags a{text-underline-offset:3px}
 .lost{margin-top:14vh}
-.steps{display:flex}
-.steps a{flex:0 0 50%}
-.steps [rel=next]:only-child{margin-left:auto}
-.steps img{height:100%;min-height:240px;aspect-ratio:4/3;object-fit:cover}
-.steps a:last-child:not(:first-child){text-align:right}
 .tagged{padding:40px var(--gutter) 30px}
 .tagged h1{margin:0;font:400 clamp(32px,4.6vw,54px)/1.05 Oswald,"Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:.02em}
 
-.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding:26px var(--gutter);font-size:16px;color:var(--soft)}
-.foot p{margin:0}
 
 dialog{width:min(640px,calc(100vw - 32px));max-height:80svh;margin:9svh auto auto;padding:20px;border:0;background:var(--ground);color:var(--ink);box-shadow:0 20px 80px #0006}
 dialog::backdrop{background:#000a}
@@ -88,6 +82,9 @@ dialog button{height:48px;padding:0 14px;border:0;background:none;color:inherit;
 
 @media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){
+  .home .top{flex-wrap:wrap;row-gap:0}
+  .home .top nav{margin-left:auto}
+  .tagline{order:3;flex:0 0 100%;margin:0 0 4px}
   .grid{grid-template-columns:minmax(0,1fr)}
   .name{font-size:22px}
   .cap{padding-top:70px}
@@ -96,8 +93,6 @@ dialog button{height:48px;padding:0 14px;border:0;background:none;color:inherit;
   .page{width:auto;padding-top:22px;padding-bottom:80px}
   .when{margin-bottom:36px}
   .cap strong{font-size:21px}
-  .steps .cap{padding-inline:16px}
-  .steps strong{font-size:17px}
 }
 @media(min-aspect-ratio:11/10) and (min-width:640px){
   .poem{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start}
@@ -108,9 +103,8 @@ dialog button{height:48px;padding:0 14px;border:0;background:none;color:inherit;
   .poem .verse{font-size:clamp(17px,1.4vw,22px);line-height:1.55}
 }
 @media(max-width:760px){
-  .lake img{height:max(560px,84svh)}
-  .lake div{left:max(var(--gutter),calc(50vw - .25*max(560px,84svh)));right:var(--gutter);width:auto;bottom:6%}
+  .lake div{bottom:6%}
 }
 @media(hover:none){.grid i{max-height:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-@media print{.top nav,.steps,.foot,.page{margin-top:24px}}
+@media print{.top nav{display:none}}

@@ -94,11 +94,10 @@ const tint = p => `--ground:${p.colors.ground};--ink:${p.colors.ink};--soft:${p.
 /* ---------- pages ---------- */
 
 const icon = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>';
-const header = () => `<header class="top">
-<a class="name" href="${href('/')}">${esc(site.title)}</a>
+const header = home => `<header class="top">
+<a class="name" href="${href('/')}">${esc(site.title)}</a>${home ? `<p class="tagline">${esc(site.tagline)}</p>` : ''}
 <nav aria-label="Main"><a href="${href('/about/')}">About</a><button type="button" id="find" aria-label="Search poems">${icon}</button></nav>
 </header>`;
-const footer = () => `<footer class="foot"><p>All photography and poetry by ${esc(site.author)}</p>${single ? '' : '<a href="/feed.xml">RSS feed</a>'}</footer>`;
 const searchBox = `<dialog id="search" aria-label="Search poems"><form method="dialog"><input id="q" type="search" placeholder="Search titles and lines" aria-label="Search titles and lines" autocomplete="off"><button>Close</button></form><ul id="hits"></ul><p id="none" hidden>No poem contains that. Try a single word, like “ocean”.</p></dialog>`;
 
 const tile = p => `<li style="${tint(p)}"><a href="${href(p.url)}">${img(p, '(max-width:620px) 100vw, (max-width:1000px) 50vw, 33vw')}<span class="cap"><time datetime="${p.date}">${niceDate(p.date)}</time><strong>${esc(p.title)}</strong><i>${line(p.stanzas[0].slice(0, 2).join(' '))}</i></span></a></li>`;
@@ -106,17 +105,14 @@ const grid = ps => `<ul class="grid">${ps.map(tile).join('\n')}</ul>`;
 
 function home(poems) {
   const [p, ...rest] = poems;
-  return `<p class="tagline">${esc(site.tagline)}</p>
-<a class="lead" style="${tint(p)}" href="${href(p.url)}">${img(p, '100vw', true)}<span class="cap"><time datetime="${p.date}">${niceDate(p.date)}</time><strong>${esc(p.title)}</strong><i>${p.stanzas[0].slice(0, 4).map(l => `<span>${line(l)}</span>`).join('')}</i></span></a>
+  return `<a class="lead" style="${tint(p)}" href="${href(p.url)}">${img(p, '100vw', true)}<span class="cap"><time datetime="${p.date}">${niceDate(p.date)}</time><strong>${esc(p.title)}</strong><i>${p.stanzas[0].slice(0, 4).map(l => `<span>${line(l)}</span>`).join('')}</i></span></a>
 <h1 class="hide">${esc(site.title)}</h1>${grid(rest)}`;
 }
 function poem(p, newer, older) {
-  const step = (q, label, rel) => q ? `<a rel="${rel}" style="${tint(q)}" href="${href(q.url)}">${img(q, '50vw')}<span class="cap"><small>${label}</small><strong>${esc(q.title)}</strong></span></a>` : '';
-  return `<article class="poem" style="--ar:${(p.w / p.h).toFixed(4)}"><figure class="hero">${img(p, '(min-aspect-ratio:11/10) and (min-width:640px) 60vw, 100vw', true)}</figure>
+  return `<article class="poem"${newer ? ` data-prev="${href(newer.url)}"` : ''}${older ? ` data-next="${href(older.url)}"` : ''} style="--ar:${(p.w / p.h).toFixed(4)}"><figure class="hero">${img(p, '(min-aspect-ratio:11/10) and (min-width:640px) 60vw, 100vw', true)}</figure>
 <div class="page"><h1>${esc(p.title)}</h1><p class="when"><time datetime="${p.date}">${niceDate(p.date)}</time>${p.place ? `<span>${esc(p.place)}</span>` : ''}</p>
 ${verse(p)}
-${p.tags.length ? `<p class="tags">Tagged ${p.tags.map(t => `<a href="${href(`/tag/${slugify(t)}/`)}">${esc(t)}</a>`).join(', ')}</p>` : ''}</div></article>
-<nav class="steps" aria-label="More poems">${step(newer, 'Newer', 'prev')}${step(older, 'Older', 'next')}</nav>`;
+${p.tags.length ? `<p class="tags">Tagged ${p.tags.map(t => `<a href="${href(`/tag/${slugify(t)}/`)}">${esc(t)}</a>`).join(', ')}</p>` : ''}</div></article>`;
 }
 const about = p => `<article class="lake">${img(p, '(max-width:620px) 250vw, 100vw', true)}<div><h1>About</h1><p>${esc(site.about)}</p></div></article>`;
 const tagPage = (t, ps) => `<div class="tagged"><h1>${esc(t)}</h1></div>${grid(ps)}`;
@@ -131,15 +127,13 @@ const shell = ({ title, desc, body, url, colors, image, type = 'website' }) => `
 <link rel="canonical" href="${site.url}${url}">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:type" content="${type}"><meta property="og:url" content="${site.url}${url}">
 ${image ? `<meta property="og:image" content="${site.url}/img/${image}-share.jpg"><meta name="twitter:card" content="summary_large_image">` : ''}
-<link rel="alternate" type="application/rss+xml" title="${esc(site.title)}" href="/feed.xml">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/oswald-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
 </head>
-<body${colors ? ` style="${tint({ colors })}"` : ''}>
-${header()}
+<body${url === '/' ? ' class="home"' : ''}${colors ? ` style="${tint({ colors })}"` : ''}>
+${header(url === '/')}
 <main>${body}</main>
-${footer()}
 ${searchBox}
 <script src="/site.js" defer></script>
 </body>
@@ -150,7 +144,7 @@ async function write(rel, text) {
   const f = path.join(OUT, rel);
   await fs.mkdir(path.dirname(f), { recursive: true });
   if (base && /\.(html|css|js)$/.test(rel)) text = text
-    .replace(/((?:href|src|srcset)="|url\(|fetch\(')\//g, `$1${base}/`).replace(/(\dw, )\//g, `$1${base}/`);
+    .replace(/((?:href|src|srcset|data-prev|data-next)="|url\(|fetch\(')\//g, `$1${base}/`).replace(/(\dw, )\//g, `$1${base}/`);
   await fs.writeFile(f, text);
 }
 
@@ -177,12 +171,6 @@ for (const [t, ps] of tags) await write(`tag/${slugify(t)}/index.html`, shell({ 
 await write('404.html', shell({ title: `Page not found – ${site.title}`, desc: '', url: '/404.html', colors: cover.colors, body: `<div class="page lost"><h1>Page not found</h1><div class="verse prose"><p>There is no poem at this address. <a href="/">See all the poems</a>.</p></div></div>` }));
 await write('search.json', JSON.stringify(index));
 
-const cdata = s => `<![CDATA[${s.replaceAll(']]>', ']]&gt;')}]]>`;
-const feed = `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0"><channel><title>${esc(site.title)}</title><link>${site.url}/</link><description>${esc(site.tagline)}</description><language>en</language>
-${poems.map(p => `<item><title>${esc(p.title)}</title><link>${site.url}${p.url}</link><guid>${site.url}${p.url}</guid><pubDate>${new Date(p.date + 'T12:00:00Z').toUTCString()}</pubDate><description>${cdata(`<p><img src="${site.url}/img/${p.slug}-share.jpg" alt="${esc(p.alt || '')}"></p>` + p.stanzas.map(s => `<p>${s.map(line).join('<br>')}</p>`).join(''))}</description></item>`).join('\n')}
-</channel></rss>`;
-await write('feed.xml', feed);
 await write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['/', '/about/', ...poems.map(p => p.url)].map(u => `<url><loc>${site.url}${u}</loc></url>`).join('')}</urlset>`);
 await write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${site.url}/sitemap.xml\n`);
 await write('icon.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path fill="#1c3a44" d="M0 0h32v32H0z"/><circle cx="21" cy="10" r="4" fill="#f3c45f"/><path fill="#dfe9ea" d="m0 26 11-14 8 10 4-4 9 8v6H0z"/></svg>`);
@@ -204,7 +192,7 @@ if (process.argv.includes('--single')) {
 <html lang="en"><head><meta charset="utf-8"><title>${esc(site.title)}</title>
 <meta name="claude:search" content="A photography and poetry blog: a mosaic of nature photographs, each opening a poem set on a ground colour drawn from its own photo. Browse the grid, read a poem, step to the next, or search lines and titles.">
 <meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}</style></head><body>
-${header()}<main></main>${footer()}${searchBox}
+${header(true)}<main></main>${searchBox}
 ${view('home', site.title, home(poems))}
 ${poems.map((p, i) => view(p.slug, p.title, poem(p, poems[i - 1], poems[i + 1]), p.colors)).join('\n')}
 ${view('about', 'About', about(cover), cover.colors)}
@@ -212,7 +200,7 @@ ${[...tags].map(([t, ps]) => view(slugify(t), t, tagPage(t, ps))).join('\n')}
 <script>window.INDEX=${JSON.stringify(index.map(x => ({ ...x, u: href(x.u) }))).replaceAll('<', '\\u003c')};
 {const P=${JSON.stringify(photos)};
 const show=()=>{const v=document.getElementById('v-'+(location.hash.slice(1)||'home'))||document.getElementById('v-home');
-const m=document.querySelector('main');m.replaceChildren(v.content.cloneNode(true));document.body.style.cssText=v.dataset.tint;
+const m=document.querySelector('main');m.replaceChildren(v.content.cloneNode(true));document.body.style.cssText=v.dataset.tint;document.body.className=v.id==='v-home'?'home':'';
 m.querySelectorAll('img[data-p]').forEach(i=>{i.src=P[i.dataset.p];const f=i.dataset.full;if(f){const n=new Image();n.onload=()=>i.src=f;n.src=f}});scrollTo(0,0)};
 addEventListener('hashchange',show);show()}</script>
 <script>${js}</script></body></html>`);

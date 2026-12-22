@@ -30,7 +30,7 @@ Put the photo in `photos/`, then add a file to `content/`. The file name becomes
     A blank line starts a new stanza.
     *Asterisks* make italics, and starting a line with spaces indents it.
 
-Commit and push. Page colours, image sizes, search, the RSS feed and the newer/older links are all generated.
+Commit and push. Page colours, image sizes and search are all generated.
 
 ## Where things are
 
