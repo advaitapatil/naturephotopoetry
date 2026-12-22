@@ -4,7 +4,6 @@ date: 2024-11-28
 photo: pseudorandom-dimensions.jpg
 layout: count
 alt: A pale violet seaside daisy with a yellow center
-tags: creative writing, medicine, nature, photography, poetry, science
 ---
 *One.*
 pomegranate lies draped on the table.

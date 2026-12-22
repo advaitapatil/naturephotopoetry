@@ -14,7 +14,6 @@ let single = false;
 const base = new URL(site.url).pathname.replace(/\/$/, ''); // e.g. /poems when hosted in a subfolder
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-const slugify = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 const niceDate = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 
 /* ---------- reading poems ---------- */
@@ -31,7 +30,6 @@ function parse(file, text) {
   const stanzas = m[2].replace(/^\n+|\s+$/g, '').split(/\n\s*\n/).map(s => s.split('\n'));
   return {
     ...meta, slug, stanzas, order: +(meta.order || 0),
-    tags: (meta.tags || '').split(',').map(t => t.trim()).filter(Boolean),
     url: `/${meta.date.replaceAll('-', '/')}/${slug}/`,
   };
 }
@@ -110,7 +108,6 @@ function home(poems) {
 }
 const span = (l, cls = '') => `<span${cls ? ` class="${cls}"` : ''}>${line(l)}</span>`;
 const heading = p => `<h1>${esc(p.title)}</h1><p class="when"><time datetime="${p.date}">${niceDate(p.date)}</time></p>`;
-const tagLine = p => p.tags.length ? `<p class="tags">Tagged ${p.tags.map(t => `<a href="${href(`/tag/${slugify(t)}/`)}">${esc(t)}</a>`).join(', ')}</p>` : '';
 
 const HERO = '(min-aspect-ratio:11/10) and (min-width:640px) 60vw, 100vw';
 
@@ -122,14 +119,13 @@ const layouts = {
     const stanza = s => `<div class="verse"><p>${span(s[0].replace(/\*/g, ''), 'num')}\n${s.slice(1).map(l => span(l)).join('\n')}</p></div>`;
     return `<article class="count"><div class="poem" ${attrs}><figure class="hero">${img(p, HERO, true)}</figure>
 <div class="page">${heading(p)}${stanza(p.stanzas[0])}</div></div>
-${p.stanzas.slice(1).map((s, i) => `<section class="n${cuts[i]}"><img src="${single ? '' : '/'}img/daisy-${cuts[i]}.webp" alt="The daisy cut into ${words[i]} pieces" width="1000" height="1000"${i ? ' loading="lazy"' : ''}>${stanza(s)}</section>`).join('\n')}
-${tagLine(p)}</article>`;
+${p.stanzas.slice(1).map((s, i) => `<section class="n${cuts[i]}"><img src="${single ? '' : '/'}img/daisy-${cuts[i]}.webp" alt="The daisy cut into ${words[i]} pieces" width="1000" height="1000"${i ? ' loading="lazy"' : ''}>${stanza(s)}</section>`).join('\n')}</article>`;
   },
   // Tenacity: the poem stands in the dark where the eagle is looking.
   gaze(p, attrs) {
     const last = p.stanzas.length - 1;
     return `<article class="poem gaze" ${attrs}><div class="stage"><div class="head">${heading(p)}</div><figure>${img(p, '(min-width:900px) 76vw, 100vw', true)}</figure></div>
-<div class="verse">${p.stanzas.map((s, i) => `<p${i === last ? ' class="end"' : ''}>${s.map((l, j) => span(l, i < last && !j ? 'open' : '')).join('\n')}</p>`).join('\n')}</div>${tagLine(p)}</article>`;
+<div class="verse">${p.stanzas.map((s, i) => `<p${i === last ? ' class="end"' : ''}>${s.map((l, j) => span(l, i < last && !j ? 'open' : '')).join('\n')}</p>`).join('\n')}</div></article>`;
   },
 };
 
@@ -140,11 +136,9 @@ function poem(p, newer, older) {
   if (p.layout) return layouts[p.layout](p, attrs);
   return `<article class="poem" ${attrs}><figure class="hero">${img(p, HERO, true)}</figure>
 <div class="page"><h1>${esc(p.title)}</h1><p class="when"><time datetime="${p.date}">${niceDate(p.date)}</time>${p.place ? `<span>${esc(p.place)}</span>` : ''}</p>
-${verse(p)}
-${p.tags.length ? `<p class="tags">Tagged ${p.tags.map(t => `<a href="${href(`/tag/${slugify(t)}/`)}">${esc(t)}</a>`).join(', ')}</p>` : ''}</div></article>`;
+${verse(p)}</div></article>`;
 }
 const about = p => `<article class="lake">${img(p, '(max-width:620px) 250vw, 100vw', true)}<div><h1>About</h1><p>${esc(site.about)}</p></div></article>`;
-const tagPage = (t, ps) => `<div class="tagged"><h1>${esc(t)}</h1></div>${grid(ps)}`;
 
 const shell = ({ title, desc, body, url, colors, image, type = 'website' }) => `<!doctype html>
 <html lang="en">
@@ -185,8 +179,6 @@ const poems = await Promise.all(files.map(async f => parse(f, await fs.readFile(
 poems.sort((a, b) => b.date.localeCompare(a.date) || b.order - a.order);
 for (const p of poems) await photo(p);
 
-const tags = new Map();
-for (const p of poems) for (const t of p.tags) tags.set(t, [...(tags.get(t) || []), p]);
 const cover = poems.find(p => p.slug === 'liminality') || poems[0];
 const index = poems.map(p => ({ t: p.title, d: niceDate(p.date), u: base + p.url, x: p.stanzas.flat().map(plain).join('\n') }));
 
@@ -196,7 +188,6 @@ await Promise.all(poems.map((p, i) => write(p.url + 'index.html', shell({
   body: poem(p, poems[i - 1], poems[i + 1]),
 }))));
 await write('about/index.html', shell({ title: `About – ${site.title}`, desc: site.about, url: '/about/', colors: cover.colors, image: cover.slug, body: about(cover) }));
-for (const [t, ps] of tags) await write(`tag/${slugify(t)}/index.html`, shell({ title: `${t} – ${site.title}`, desc: `Poems tagged ${t}`, url: `/tag/${slugify(t)}/`, body: tagPage(t, ps) }));
 await write('404.html', shell({ title: `Page not found – ${site.title}`, desc: '', url: '/404.html', colors: cover.colors, body: `<div class="page lost"><h1>Page not found</h1><div class="verse prose"><p>There is no poem at this address. <a href="/">See all the poems</a>.</p></div></div>` }));
 await write('search.json', JSON.stringify(index));
 
@@ -226,7 +217,6 @@ ${header(true)}<main></main>${searchBox}
 ${view('home', site.title, home(poems))}
 ${poems.map((p, i) => view(p.slug, p.title, poem(p, poems[i - 1], poems[i + 1]), p.colors)).join('\n')}
 ${view('about', 'About', about(cover), cover.colors)}
-${[...tags].map(([t, ps]) => view(slugify(t), t, tagPage(t, ps))).join('\n')}
 <script>window.INDEX=${JSON.stringify(index.map(x => ({ ...x, u: href(x.u) }))).replaceAll('<', '\\u003c')};
 {const P=${JSON.stringify(photos)};
 const show=()=>{const v=document.getElementById('v-'+(location.hash.slice(1)||'home'))||document.getElementById('v-home');

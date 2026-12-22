@@ -41,4 +41,5 @@ but it is this fight that gives meaning to an absurd world.
 
 And so I look up
 staring into the past,
-that frigid flame of the nocturnal firmament setting me ablaze.
+that frigid flame of the nocturnal firmament
+setting me ablaze.

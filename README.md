@@ -22,7 +22,6 @@ Put the photo in `photos/`, then add a file to `content/`. The file name becomes
     photo: amplitudes.jpg
     alt: A still mountain lake reflecting a pine forest at dusk
     place: Optional, shown beside the date
-    tags: optional, separated by commas
     ---
     First line
     second line

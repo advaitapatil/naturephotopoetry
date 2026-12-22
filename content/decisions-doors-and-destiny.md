@@ -3,7 +3,6 @@ title: Decisions, Doors, and Destiny
 date: 2024-01-10
 photo: decisions-doors-and-destiny.png
 alt: A rainbow in the mist below Vernal Falls, Yosemite
-tags: droplets, nature, photography, poetry, writing
 ---
 When a droplet of water falls from the sky,
 it knows little about its destiny. Nor does it pause to ponder its journey,
