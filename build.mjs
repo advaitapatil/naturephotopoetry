@@ -112,7 +112,7 @@ function home(poems) {
 }
 function poem(p, newer, older) {
   const step = (q, label, rel) => q ? `<a rel="${rel}" style="${tint(q)}" href="${href(q.url)}">${img(q, '50vw')}<span class="cap"><small>${label}</small><strong>${esc(q.title)}</strong></span></a>` : '';
-  return `<article><figure class="hero">${img(p, '100vw', true)}</figure>
+  return `<article class="poem" style="--ar:${(p.w / p.h).toFixed(4)}"><figure class="hero">${img(p, '(min-aspect-ratio:11/10) and (min-width:640px) 60vw, 100vw', true)}</figure>
 <div class="page"><h1>${esc(p.title)}</h1><p class="when"><time datetime="${p.date}">${niceDate(p.date)}</time>${p.place ? `<span>${esc(p.place)}</span>` : ''}</p>
 ${verse(p)}
 ${p.tags.length ? `<p class="tags">Tagged ${p.tags.map(t => `<a href="${href(`/tag/${slugify(t)}/`)}">${esc(t)}</a>`).join(', ')}</p>` : ''}</div></article>

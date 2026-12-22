@@ -40,11 +40,10 @@ a{color:inherit}
 .grid a:is(:hover,:focus-visible) i{max-height:4.2em}
 :is(.grid,.steps) a:focus-visible,.lead:focus-visible{outline-offset:-6px}
 
-/* a poem */
-.hero{position:relative;margin:0}
-.hero img{height:min(86svh,75vw);object-fit:cover}
-.hero::after{content:"";position:absolute;inset:auto 0 -1px;height:9%;background:linear-gradient(to top,var(--ground),transparent)}
-.page{position:relative;width:fit-content;max-width:min(100%,46rem);margin:0 auto;padding:36px var(--gutter) 110px}
+/* a poem: the whole photograph, never cropped, with the title always in view.
+   --ar is the photo's own width / height. */
+.hero{margin:0 auto;width:min(100%,max(300px,calc((100svh - 215px)*var(--ar))))}
+.page{width:fit-content;max-width:min(100%,46rem);margin:0 auto;padding:30px var(--gutter) 90px}
 .page h1{margin:0;font:400 clamp(32px,4.8vw,58px)/1.08 Oswald,"Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:.02em;text-wrap:balance}
 .when{display:flex;flex-wrap:wrap;gap:2px 22px;margin:14px 0 52px;color:var(--soft)}
 .verse{font:400 clamp(20px,1.7vw,23px)/1.6 Alegreya,Georgia,serif;font-variant-numeric:oldstyle-nums}
@@ -65,8 +64,9 @@ a{color:inherit}
 .tags a{text-underline-offset:3px}
 .lost{margin-top:14vh}
 .steps{display:flex}
-.steps a{flex:1}
-.steps img{height:clamp(240px,34vw,460px);object-fit:cover}
+.steps a{flex:0 0 50%}
+.steps [rel=next]:only-child{margin-left:auto}
+.steps img{height:100%;min-height:240px;aspect-ratio:4/3;object-fit:cover}
 .steps a:last-child:not(:first-child){text-align:right}
 .tagged{padding:40px var(--gutter) 30px}
 .tagged h1{margin:0;font:400 clamp(32px,4.6vw,54px)/1.05 Oswald,"Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:.02em}
@@ -93,12 +93,19 @@ dialog button{height:48px;padding:0 14px;border:0;background:none;color:inherit;
   .cap{padding-top:70px}
   .grid .cap{padding-inline:var(--gutter)}
   .lead img{height:78svh}
-  .hero img{height:auto}
-  .page{width:auto;padding-top:26px;padding-bottom:80px}
+  .page{width:auto;padding-top:22px;padding-bottom:80px}
   .when{margin-bottom:36px}
   .cap strong{font-size:21px}
   .steps .cap{padding-inline:16px}
   .steps strong{font-size:17px}
+}
+@media(min-aspect-ratio:11/10) and (min-width:640px){
+  .poem{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start}
+  .poem .hero{position:sticky;top:0;width:min(60vw,calc((100svh - 82px)*var(--ar)))}
+  .poem .page{width:auto;margin:0;padding:clamp(10px,4svh,44px) var(--gutter) 70px clamp(24px,3.4vw,60px)}
+  .poem h1{font-size:clamp(28px,3.5vw,54px)}
+  .poem .when{margin-bottom:clamp(20px,4svh,38px)}
+  .poem .verse{font-size:clamp(17px,1.4vw,22px);line-height:1.55}
 }
 @media(max-width:760px){
   .lake img{height:max(560px,84svh)}
@@ -106,4 +113,4 @@ dialog button{height:48px;padding:0 14px;border:0;background:none;color:inherit;
 }
 @media(hover:none){.grid i{max-height:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-@media print{.top nav,.steps,.foot,.hero::after{display:none}.page{margin-top:24px}}
+@media print{.top nav,.steps,.foot,.page{margin-top:24px}}
