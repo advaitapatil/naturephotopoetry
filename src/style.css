@@ -105,6 +105,9 @@ dialog button{height:48px;padding:0 14px;border:0;background:none;color:inherit;
 @media(max-width:760px){
   .lake div{bottom:6%}
 }
+/* Smaller poem text on desktop, for pages without a layout of their own */
+@media(min-width:900px){article.poem:not(.gaze) .verse{font-size:clamp(15px,1.12vw,17.6px)}}
+
 /* Pseudorandom Dimensions (layout: count). --u scales the whole sequence with the window. */
 .count{overflow-x:clip;padding-bottom:80px;--u:min(1vw,5.2px)}
 .count .poem .page{padding-bottom:20px}
